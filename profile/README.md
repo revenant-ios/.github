@@ -9,8 +9,19 @@ An app is written as for the latest iOS and built with its own build system. Wha
 | Repository | What it is |
 | --- | --- |
 | [revenant](https://github.com/revenant-ios/revenant) | The platform and its toolchain: backports of today's frameworks, SwiftUI, Combine and WebKit as system frameworks, the Swift runtime as a system library, and the build tools that compile for old devices |
-| [llvm-project](https://github.com/revenant-ios/llvm-project) | LLVM and clang of the Swift release, with the changes that compile for iOS releases older than Apple's minimum |
-| [swift](https://github.com/revenant-ios/swift) | The Swift compiler and standard library, with the changes that build for those releases |
-| [swift-driver](https://github.com/revenant-ios/swift-driver) | The Swift compiler driver, without the minimum iOS deployment target |
+| [skills](https://github.com/revenant-ios/skills) | Claude Code plugin with the skills for building an app with revenant: `/plugin marketplace add revenant-ios/skills`, then `/plugin install revenant@revenant-ios` |
+| [emulator](https://github.com/revenant-ios/emulator) | Emulator of legacy iPhone OS and iOS userlands on macOS arm64, used by `xmake emulate` |
+| [recompiler](https://github.com/revenant-ios/recompiler) | Static recompiler: a compiled arm64 iOS app in, an armv7 binary that runs on iOS 6 out |
+| [firmware-tools](https://github.com/revenant-ios/firmware-tools) | Decrypts iOS root filesystems, Apple Encrypted Archives and kernelcaches |
 
-Each fork keeps its changes as commits on a `patched/<release tag>` branch, on top of the upstream release tag.
+## Forks
+
+Each fork keeps revenant's changes as commits on a `patched/<release tag>` branch, on top of the upstream release tag. revenant's package recipes pin those commits. What takes long to build, such as LLVM, is published once as a release of its fork and downloaded.
+
+| Area | Forks |
+| --- | --- |
+| Compilers and linkers | [llvm-project](https://github.com/revenant-ios/llvm-project), [swift](https://github.com/revenant-ios/swift), [swift-driver](https://github.com/revenant-ios/swift-driver), [cctools-port](https://github.com/revenant-ios/cctools-port), [apple-libtapi](https://github.com/revenant-ios/apple-libtapi), [ldid](https://github.com/revenant-ios/ldid) |
+| Bazel rules | [rules_apple](https://github.com/revenant-ios/rules_apple), [rules_swift](https://github.com/revenant-ios/rules_swift), [apple_support](https://github.com/revenant-ios/apple_support) |
+| Frameworks | [WebKit](https://github.com/revenant-ios/WebKit), [OpenCombine](https://github.com/revenant-ios/OpenCombine), [swift-crypto](https://github.com/revenant-ios/swift-crypto), [swift-system](https://github.com/revenant-ios/swift-system), [swift-asn1](https://github.com/revenant-ios/swift-asn1) |
+| Libraries | [openssl](https://github.com/revenant-ios/openssl), [boringssl](https://github.com/revenant-ios/boringssl), [FFmpeg](https://github.com/revenant-ios/FFmpeg), [tesseract](https://github.com/revenant-ios/tesseract), [SocketRocket](https://github.com/revenant-ios/SocketRocket), [RaTeX](https://github.com/revenant-ios/RaTeX), [hermes](https://github.com/revenant-ios/hermes) |
+| Emulator and recompiler | [dynarmic](https://github.com/revenant-ios/dynarmic), [rellume](https://github.com/revenant-ios/rellume), [farmdec](https://github.com/revenant-ios/farmdec), [swiftshader](https://github.com/revenant-ios/swiftshader), [glslang](https://github.com/revenant-ios/glslang) |
