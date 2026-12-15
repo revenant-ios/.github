@@ -8,7 +8,9 @@ An app is written as for the latest iOS and built with its own build system. Wha
 
 | Repository | What it is |
 | --- | --- |
-| [revenant](https://github.com/revenant-ios/revenant) | The platform and its toolchain: backports of today's frameworks, SwiftUI, Combine and WebKit as system frameworks, the Swift runtime as a system library, and the build tools that compile for old devices |
+| [revenant](https://github.com/revenant-ios/revenant) | The platform: backports of today's frameworks, SwiftUI, Combine and WebKit as system frameworks, and the Swift runtime as a system library |
+| [toolchain](https://github.com/revenant-ios/toolchain) | The xmake addon that builds for old devices: the apple-ios toolchain, its rules and checks, and the package repository of the SDK, linker, runtimes and tools |
+| [react-native](https://github.com/revenant-ios/react-native) | React Native 0.86 for iOS 6.1.3 on armv7: the host, its packages and tests, built by xmake with revenant |
 | [skills](https://github.com/revenant-ios/skills) | Claude Code plugin with the skills for building an app with revenant: `/plugin marketplace add revenant-ios/skills`, then `/plugin install revenant@revenant-ios` |
 | [emulator](https://github.com/revenant-ios/emulator) | Emulator of legacy iPhone OS and iOS userlands on macOS arm64, used by `xmake emulate` |
 | [recompiler](https://github.com/revenant-ios/recompiler) | Static recompiler: a compiled arm64 iOS app in, an armv7 binary that runs on iOS 6 out |
